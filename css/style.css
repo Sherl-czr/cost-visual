@@ -1,0 +1,212 @@
+/* 主样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: #0a0a0a;
+    min-height: 100vh;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 头部 */
+.header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.title {
+    font-size: 2em;
+    font-weight: 300;
+    letter-spacing: 8px;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 0.9em;
+    color: #444;
+    letter-spacing: 2px;
+}
+
+/* 周期选择器 */
+.cycle-selector {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 60px;
+}
+
+.cycle-btn {
+    padding: 12px 28px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 30px;
+    color: #555;
+    font-size: 0.9em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 1px;
+}
+
+.cycle-btn:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: #888;
+    border-color: rgba(255, 255, 255, 0.15);
+}
+
+.cycle-btn.active {
+    background: rgba(231, 76, 60, 0.15);
+    border-color: rgba(231, 76, 60, 0.4);
+    color: #e74c3c;
+}
+
+/* 时钟区域 */
+.clock-section {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.clock-label {
+    font-size: 0.85em;
+    color: #444;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+}
+
+.flip-clock-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.currency-symbol {
+    font-size: 4em;
+    font-weight: 200;
+    color: #e74c3c;
+    opacity: 0.8;
+}
+
+/* 总消耗区域 */
+.total-section {
+    text-align: center;
+    margin-bottom: 50px;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.total-label {
+    font-size: 0.8em;
+    color: #444;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.total-amount {
+    font-size: 2em;
+    font-weight: 600;
+    color: #e74c3c;
+    font-family: 'Courier New', monospace;
+    margin-bottom: 10px;
+}
+
+.total-time {
+    font-size: 0.9em;
+    color: #555;
+    font-family: 'Courier New', monospace;
+}
+
+/* 控制按钮 */
+.controls {
+    display: flex;
+    gap: 15px;
+}
+
+.btn {
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-size: 0.85em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-mode {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #555;
+}
+
+.btn-mode:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: #888;
+}
+
+.btn-settings {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #555;
+}
+
+.btn-settings:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: #888;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+    .container {
+        padding: 30px 15px;
+    }
+
+    .title {
+        font-size: 1.5em;
+        letter-spacing: 4px;
+    }
+
+    .cycle-selector {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .cycle-btn {
+        padding: 10px 20px;
+        font-size: 0.85em;
+    }
+
+    .currency-symbol {
+        font-size: 3em;
+    }
+
+    .total-amount {
+        font-size: 1.5em;
+    }
+
+    .controls {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .btn {
+        text-align: center;
+    }
+}

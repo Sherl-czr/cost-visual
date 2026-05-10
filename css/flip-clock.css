@@ -1,0 +1,116 @@
+/* 数字时钟样式 - 滚动变化效果 */
+.flip-clock {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* 小数点 */
+.flip-clock .decimal {
+    font-size: 4em;
+    font-weight: 700;
+    color: #e74c3c;
+    margin: 0 2px;
+    font-family: 'Courier New', monospace;
+}
+
+/* 数字卡片 */
+.flip-card {
+    position: relative;
+    width: 56px;
+    height: 80px;
+    background: #1a1a1a;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* 中间分割线 */
+.flip-card::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1px;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 5;
+}
+
+/* 数字显示 */
+.flip-card-number {
+    font-size: 3.5em;
+    font-weight: 700;
+    font-family: 'Courier New', monospace;
+    color: #e74c3c;
+    line-height: 1;
+    transition: all 0.3s ease;
+}
+
+/* 数字变化动画 - 向上滚动 */
+.flip-card.rolling .flip-card-number {
+    animation: rollUp 0.4s ease-out;
+}
+
+@keyframes rollUp {
+    0% {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* 数字变化动画 - 向下滚动 */
+.flip-card.rolling-down .flip-card-number {
+    animation: rollDown 0.4s ease-out;
+}
+
+@keyframes rollDown {
+    0% {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+    .flip-card {
+        width: 44px;
+        height: 64px;
+    }
+
+    .flip-card-number {
+        font-size: 2.8em;
+    }
+
+    .flip-clock .decimal {
+        font-size: 3em;
+    }
+}
+
+@media (max-width: 480px) {
+    .flip-card {
+        width: 36px;
+        height: 52px;
+    }
+
+    .flip-card-number {
+        font-size: 2.2em;
+    }
+
+    .flip-clock .decimal {
+        font-size: 2.5em;
+    }
+}
