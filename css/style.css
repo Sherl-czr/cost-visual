@@ -47,12 +47,14 @@ body {
 /* 周期选择器 */
 .cycle-selector {
     display: flex;
-    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
     margin-bottom: 60px;
 }
 
 .cycle-btn {
-    padding: 12px 28px;
+    padding: 10px 20px;
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 30px;

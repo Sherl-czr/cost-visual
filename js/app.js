@@ -14,6 +14,9 @@ const app = {
     // 每秒成本（缓存）
     perSecond: 0,
 
+    // 上次检查的费用数据
+    lastExpensesHash: '',
+
     /**
      * 初始化应用
      */
@@ -38,6 +41,7 @@ const app = {
         // 监听localStorage变化（跨页面通信）
         window.addEventListener('storage', (e) => {
             if (e.key === Storage.KEYS.EXPENSES) {
+                console.log('Storage event detected');
                 this.onSettingsChanged();
             }
         });
@@ -45,15 +49,22 @@ const app = {
         // 监听页面可见性变化（从设置页面返回时）
         document.addEventListener('visibilitychange', () => {
             if (!document.hidden) {
+                console.log('Page became visible');
                 this.onSettingsChanged();
             }
         });
 
-        // 定期检查设置变化
+        // 监听窗口焦点（从设置页面返回时）
+        window.addEventListener('focus', () => {
+            console.log('Window focused');
+            this.onSettingsChanged();
+        });
+
+        // 定期检查设置变化（备用方案）
         this.lastExpensesHash = JSON.stringify(Storage.getExpenses());
         setInterval(() => {
             this.checkSettingsChanged();
-        }, 1000);
+        }, 500); // 每500ms检查一次
     },
 
     /**
@@ -64,6 +75,7 @@ const app = {
         const hash = JSON.stringify(expenses);
 
         if (hash !== this.lastExpensesHash) {
+            console.log('Settings changed detected by polling');
             this.lastExpensesHash = hash;
             this.onSettingsChanged();
         }
@@ -87,6 +99,7 @@ const app = {
     calculatePerSecond() {
         const expenses = Storage.getExpenses();
         this.perSecond = Calculator.calculatePerSecond(expenses);
+        console.log('Calculated perSecond:', this.perSecond);
     },
 
     /**
@@ -105,7 +118,10 @@ const app = {
             second: '每秒消耗',
             minute: '每分钟消耗',
             hour: '每小时消耗',
-            day: '每天消耗'
+            day: '每天消耗',
+            week: '每周消耗',
+            month: '每月消耗',
+            year: '每年消耗'
         };
         document.getElementById('clockLabel').textContent = labels[cycle];
 
@@ -132,6 +148,15 @@ const app = {
                 break;
             case 'day':
                 this.flipClock.setFormat(3, 2);
+                break;
+            case 'week':
+                this.flipClock.setFormat(4, 2);
+                break;
+            case 'month':
+                this.flipClock.setFormat(4, 2);
+                break;
+            case 'year':
+                this.flipClock.setFormat(5, 2);
                 break;
         }
     },
@@ -160,6 +185,12 @@ const app = {
                 return this.perSecond * 3600;
             case 'day':
                 return this.perSecond * 86400;
+            case 'week':
+                return this.perSecond * 604800;
+            case 'month':
+                return this.perSecond * 2592000;
+            case 'year':
+                return this.perSecond * 31536000;
             default:
                 return this.perSecond;
         }

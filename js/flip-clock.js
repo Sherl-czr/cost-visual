@@ -68,9 +68,12 @@ class FlipClock {
      * 更新显示的数字
      */
     update(value) {
-        // 格式化数字
+        // 格式化数字，确保整数部分补零
         const formatted = value.toFixed(this.decDigits);
-        const digits = formatted.replace('.', '');
+        const parts = formatted.split('.');
+        const intPart = parts[0].padStart(this.intDigits, '0');
+        const decPart = parts[1] || '';
+        const digits = intPart + decPart;
 
         // 更新每个卡片
         this.cards.forEach((card, index) => {
